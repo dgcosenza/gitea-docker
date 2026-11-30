@@ -23,7 +23,7 @@
 [![Last Commit](https://img.shields.io/github/last-commit/dgcosenza/gitea-docker?logo=github)](https://github.com/dgcosenza/gitea-docker/commits/main)
 [![Docker Pulls](https://img.shields.io/docker/pulls/dgcosenza/gitea?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/gitea)
 [![Docker Image Size](https://img.shields.io/docker/image-size/dgcosenza/gitea/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/gitea)
-[![Registries: Docker Hub + GHCR](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/gitea-docker/pkgs/container/gitea)
+[![Registries: Docker Hub + GHCR + GitLab](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR%20%2B%20GitLab-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/gitea-docker/pkgs/container/gitea)
 [![Packaging License: MIT](https://img.shields.io/badge/packaging-MIT-blue?logo=opensourceinitiative&logoColor=white)](https://github.com/dgcosenza/gitea-docker/blob/main/LICENSE)
 [![Upstream License](https://img.shields.io/badge/upstream-MIT-green?logo=opensourceinitiative&logoColor=white)](https://github.com/go-gitea/gitea/blob/main/LICENSE)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/gitea-docker?logo=github)](https://github.com/dgcosenza/gitea-docker/issues)
@@ -33,6 +33,7 @@ A hardened, drop-in **Gitea** container image on **Debian 13 (`trixie-slim`)** c
 
 - **Docker Hub:** [`dgcosenza/gitea`](https://hub.docker.com/r/dgcosenza/gitea)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/gitea`](https://github.com/dgcosenza/gitea-docker/pkgs/container/gitea) (identical signed multi-arch digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/gitea`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
 - **Source Repository:** [`dgcosenza/gitea-docker`](https://github.com/dgcosenza/gitea-docker)
 - **Upstream Application:** [`go-gitea/gitea`](https://github.com/go-gitea/gitea) (MIT License)
 - **Packaging License:** MIT (see [`LICENSE`](https://github.com/dgcosenza/gitea-docker/blob/main/LICENSE) and [`THIRD-PARTY-NOTICES.md`](https://github.com/dgcosenza/gitea-docker/blob/main/THIRD-PARTY-NOTICES.md))
@@ -61,6 +62,7 @@ A hardened, drop-in **Gitea** container image on **Debian 13 (`trixie-slim`)** c
 | Last verified build (UTC) | `2026-11-30` |
 | Published multi-arch digest | `dgcosenza/gitea@sha256:7b750cfd67bdc2c79445e4c92668ccca64f8b5b231f14caedb0a52e845d8b3bb` |
 | GHCR mirror | `ghcr.io/dgcosenza/gitea@sha256:7b750cfd67bdc2c79445e4c92668ccca64f8b5b231f14caedb0a52e845d8b3bb` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/gitea@sha256:7b750cfd67bdc2c79445e4c92668ccca64f8b5b231f14caedb0a52e845d8b3bb` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (31 upstream-unfixed) |
 <!-- versions:end -->
