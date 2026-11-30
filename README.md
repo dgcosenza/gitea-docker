@@ -58,9 +58,9 @@ A hardened, drop-in **Gitea** container image on **Debian 13 (`trixie-slim`)** c
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 128.8 MB, arm64: 363.9 MB` |
-| Last verified build (UTC) | `2026-11-29` |
-| Published multi-arch digest | `dgcosenza/gitea@sha256:b4602b7e2dff1ac2e00e266f4b59d41c2c4310a251557c8a1ff6a5ade22d1ebd` |
-| GHCR mirror | `ghcr.io/dgcosenza/gitea@sha256:b4602b7e2dff1ac2e00e266f4b59d41c2c4310a251557c8a1ff6a5ade22d1ebd` |
+| Last verified build (UTC) | `2026-11-30` |
+| Published multi-arch digest | `dgcosenza/gitea@sha256:7b750cfd67bdc2c79445e4c92668ccca64f8b5b231f14caedb0a52e845d8b3bb` |
+| GHCR mirror | `ghcr.io/dgcosenza/gitea@sha256:7b750cfd67bdc2c79445e4c92668ccca64f8b5b231f14caedb0a52e845d8b3bb` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (31 upstream-unfixed) |
 <!-- versions:end -->
