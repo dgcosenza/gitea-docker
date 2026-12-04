@@ -59,7 +59,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     rm -rf /src/gitea/* /src/gitea/.[!.]*
 
 # ---- Stage 2: hardened Debian 13 (trixie-slim) Gitea + OpenSSH runtime ----
-FROM ${DEBIAN_BASE} AS runtime
+FROM ${DEBIAN_BASE} AS runtime-root
 
 ARG GITEA_VERSION
 ARG GO_VERSION
@@ -87,6 +87,20 @@ COPY --from=builder --chown=0:0 --chmod=0755 /out/gitea /usr/local/bin/gitea
 COPY --from=builder --chown=0:0 --chmod=0755 /out/environment-to-ini /usr/local/bin/environment-to-ini
 COPY templates/ /etc/templates/
 COPY --chmod=0755 scripts/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+
+# ---- Final stage: flattened rootfs (zero base-upgrade waste in Dive) ----
+FROM scratch AS runtime
+
+ARG GITEA_VERSION
+ARG GO_VERSION
+ARG BUILD_DATE=unknown
+ARG IMAGE_REVISION=""
+ARG IMAGE_SOURCE="https://github.com/dgcosenza/gitea-docker"
+
+# hadolint ignore=DL3067
+COPY --from=runtime-root / /
+
+ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 ENV USER=git \
     USER_UID=1000 \
