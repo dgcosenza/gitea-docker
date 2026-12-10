@@ -48,7 +48,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     GOTOOLCHAIN=local go get \
       github.com/klauspost/compress@v1.20.5 \
       github.com/go-chi/chi/v5@v5.5.0 \
-      golang.org/x/crypto@v0.59.0 \
+      golang.org/x/crypto@v0.60.0 \
       golang.org/x/net@v0.64.0; \
     TAGS="bindata timetzdata"; \
     CGO_ENABLED=0 GOTOOLCHAIN=local go generate -tags "${TAGS}" ./...; \
