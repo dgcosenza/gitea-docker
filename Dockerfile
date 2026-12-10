@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1.7
 
-ARG GO_BASE=golang:1.27.4-trixie@sha256:0265811751813d84b20ece57dc7af6c2f9832595c5e8dc3d138f05aca9f9bf28
+ARG GO_BASE=golang:1.27.5-trixie@sha256:523e75d7317f946a01ec5c2be132f9b54a7440a23c82cc1c05410652921e8001
 ARG DEBIAN_BASE=debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
-ARG GO_VERSION=1.27.4
+ARG GO_VERSION=1.27.5
 ARG GITEA_VERSION=28.4.0
 
 # ---- Stage 1: build static environment-to-ini helper & compile Gitea from SHA-256-verified source ----
@@ -48,7 +48,8 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     GOTOOLCHAIN=local go get \
       github.com/klauspost/compress@v1.20.5 \
       github.com/go-chi/chi/v5@v5.5.0 \
-      golang.org/x/crypto@v0.59.0; \
+      golang.org/x/crypto@v0.60.0 \
+      golang.org/x/net@v0.64.0; \
     TAGS="bindata timetzdata"; \
     CGO_ENABLED=0 GOTOOLCHAIN=local go generate -tags "${TAGS}" ./...; \
     CGO_ENABLED=0 GOOS=linux GOARCH="${ARCH}" GOTOOLCHAIN=local \
