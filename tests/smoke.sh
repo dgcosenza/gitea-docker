@@ -19,7 +19,7 @@ trap cleanup EXIT
 # 1. Verify official Gitea version output
 GITEA_VER="$(docker run --rm --entrypoint /usr/local/bin/gitea "$IMAGE" --version)"
 echo "Gitea binary: ${GITEA_VER}"
-printf '%s' "$GITEA_VER" | grep -qiE 'gitea version [0-9]+\.[0-9]+\.[0-9]+'
+grep -qiE 'gitea version [0-9]+\.[0-9]+\.[0-9]+' <<< "$GITEA_VER"
 
 # 2. Boot container with SQLite + GITEA__* env overrides + no-new-privileges
 docker run -d --name "$NAME" \
@@ -40,7 +40,7 @@ docker run -d --name "$NAME" \
 # 3. Wait for Docker's built-in HEALTHCHECK to report status=healthy
 HEALTH_STATUS=""
 for _ in $(seq 1 60); do
-  if ! docker ps -q --filter "name=^/${NAME}$" | grep -q .; then
+  if [ -z "$(docker ps -q --filter "name=^/${NAME}$")" ]; then
     echo "ERROR: gitea container exited prematurely:" >&2
     docker logs "$NAME" >&2 || true
     exit 1
@@ -64,19 +64,19 @@ if [ "$HEALTH_STATUS" != "healthy" ]; then
   exit 1
 fi
 HEALTH="$(docker exec "$NAME" wget -q -O - http://127.0.0.1:3000/api/healthz)"
-printf '%s' "$HEALTH" | grep -qE '"status"[[:space:]]*:[[:space:]]*"pass"'
+grep -qE '"status"[[:space:]]*:[[:space:]]*"pass"' <<< "$HEALTH"
 echo "healthz (${HEALTH_STATUS}): ${HEALTH}"
 
 # 4. Verify tini PID 1, non-root git Gitea process, and OpenSSH daemon listening on 22
 PID1_COMM="$(docker exec "$NAME" cat /proc/1/comm)"
 test "$PID1_COMM" = "tini"
-docker exec "$NAME" ps -eo user,comm | grep -qE '^git[[:space:]]+gitea$'
-docker exec "$NAME" ps -eo comm | grep -qE '^sshd$'
+docker exec "$NAME" ps -eo user,comm | grep -E '^git[[:space:]]+gitea$' >/dev/null
+docker exec "$NAME" ps -eo comm | grep -E '^sshd$' >/dev/null
 
 # Verify SSH banner responds on mapped port 12223
 BANNER="$(bash -c 'exec 3<>/dev/tcp/127.0.0.1/12223; head -n1 <&3' | tr -d '\r')"
 echo "SSH banner: ${BANNER}"
-printf '%s' "$BANNER" | grep -q '^SSH-2\.0-OpenSSH'
+grep -q '^SSH-2\.0-OpenSSH' <<< "$BANNER"
 
 # Verify GITEA__* env var was written to app.ini
 docker exec "$NAME" grep -q 'INSTALL_LOCK = true' /data/gitea/conf/app.ini
