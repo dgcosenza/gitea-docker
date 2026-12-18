@@ -56,16 +56,23 @@ A hardened, drop-in **Gitea** container image on **Debian 13 (`trixie-slim`)** c
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| Gitea | `28.4.0` |
+| Gitea | `28.5.0` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 128.3 MB, arm64: 359.1 MB` |
-| Last verified build (UTC) | `2026-12-17` |
-| Published multi-arch digest | `dgcosenza/gitea@sha256:25c477c55976610544140156b852a13bc84d45a9822ef01ba5b447c10c4d9a5f` |
-| GHCR mirror | `ghcr.io/dgcosenza/gitea@sha256:25c477c55976610544140156b852a13bc84d45a9822ef01ba5b447c10c4d9a5f` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/gitea@sha256:25c477c55976610544140156b852a13bc84d45a9822ef01ba5b447c10c4d9a5f` |
+| Last verified build (UTC) | `2026-12-18` |
+| Published multi-arch digest | `dgcosenza/gitea@sha256:6a67fdae69da30580f715b99943ac66e0a44d651c124f471e6bcfe8ef8e173ea` |
+| GHCR mirror | `ghcr.io/dgcosenza/gitea@sha256:6a67fdae69da30580f715b99943ac66e0a44d651c124f471e6bcfe8ef8e173ea` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/gitea@sha256:6a67fdae69da30580f715b99943ac66e0a44d651c124f471e6bcfe8ef8e173ea` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (34 upstream-unfixed) |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (33 upstream-unfixed) |
+
+**Recent upstream changes:**
+- Gitea updated from 28.4.0 to 28.5.0.
+- Avoid commit status summary full table scan (#40451) (#40459)
+- *(packages)* Replace blakesmith/ar with an in-tree reader (#40401) (#40410)
+- *(migrations)* Wait out GitHub rate limits and tolerate failed patch downloads (#40012) (#40397)
+- *(routing)* Remove unsynchronized write in GetFuncInfo (#40409) (#40421)
 <!-- versions:end -->
 
 ---

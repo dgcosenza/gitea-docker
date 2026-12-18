@@ -7,6 +7,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [28.5.0] — 2026-12-18
+
+### Automated Daily Build
+- Verified components: Gitea `28.5.0`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - Gitea updated from 28.4.0 to 28.5.0.
+  - Avoid commit status summary full table scan (#40451) (#40459)
+  - *(packages)* Replace blakesmith/ar with an in-tree reader (#40401) (#40410)
+  - *(migrations)* Wait out GitHub rate limits and tolerate failed patch downloads (#40012) (#40397)
+  - *(routing)* Remove unsynchronized write in GetFuncInfo (#40409) (#40421)
+- CVEs resolved since previous scan: `GHSA-8r27-mm5g-38ww`.
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/gitea@sha256:6a67fdae69da30580f715b99943ac66e0a44d651c124f471e6bcfe8ef8e173ea` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [28.4.0] — 2026-12-17
 
 ### Automated Daily Build
