@@ -7,6 +7,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [28.5.0] — 2026-12-19
+
+### Automated Daily Build
+- Verified components: Gitea `28.5.0`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - Refreshed debian:trixie-slim base image digest.
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (35 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/gitea@sha256:bead2b96a6702aeb4e0c4f0a4c339553e12029499a8f7bf7731b739702ecdb21` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [28.5.0] — 2026-12-18
 
 ### Automated Daily Build
