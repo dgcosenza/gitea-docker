@@ -108,13 +108,13 @@ shutdown_all() {
   wait "$GITEA_PID" 2>/dev/null || true
   [ -n "$SSHD_PID" ] && wait "$SSHD_PID" 2>/dev/null || true
 }
-trap shutdown_all TERM INT
+trap 'shutdown_all; exit 0' TERM INT
 
+STATUS=0
 if [ -n "$SSHD_PID" ]; then
-  wait -n "$GITEA_PID" "$SSHD_PID"
+  wait -n "$GITEA_PID" "$SSHD_PID" || STATUS=$?
 else
-  wait "$GITEA_PID"
+  wait "$GITEA_PID" || STATUS=$?
 fi
-STATUS=$?
 shutdown_all
 exit "$STATUS"
