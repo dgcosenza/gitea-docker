@@ -13,7 +13,17 @@ ARG GITEA_VERSION
 ARG TARGETARCH
 ARG DEBIAN_FRONTEND=noninteractive
 
-RUN apt-get update \
+RUN expected_arch="${TARGETARCH:-}"; \
+    case "${expected_arch}" in \
+        386) expected_arch="i386" ;; \
+        arm) expected_arch="armhf" ;; \
+    esac; \
+    actual_arch="$(dpkg --print-architecture)"; \
+    if [ -n "${expected_arch}" ] && [ "${actual_arch}" != "${expected_arch}" ]; then \
+        echo "ERROR: stage architecture ${actual_arch} does not match TARGETARCH=${TARGETARCH:-}" >&2; \
+        exit 1; \
+    fi \
+    && apt-get update \
     && apt-get -y upgrade \
     && apt-get install -y --no-install-recommends ca-certificates curl \
     && rm -rf /var/lib/apt/lists/*
@@ -62,6 +72,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
 # ---- Stage 2: hardened Debian 13 (trixie-slim) Gitea + OpenSSH runtime ----
 FROM ${DEBIAN_BASE} AS runtime-root
 
+ARG TARGETARCH
 ARG GITEA_VERSION
 ARG GO_VERSION
 ARG BUILD_DATE=unknown
@@ -70,6 +81,16 @@ ARG IMAGE_SOURCE="https://github.com/dgcosenza/gitea-docker"
 ARG DEBIAN_FRONTEND=noninteractive
 
 RUN set -eux; \
+    expected_arch="${TARGETARCH:-}"; \
+    case "${expected_arch}" in \
+        386) expected_arch="i386" ;; \
+        arm) expected_arch="armhf" ;; \
+    esac; \
+    actual_arch="$(dpkg --print-architecture)"; \
+    if [ -n "${expected_arch}" ] && [ "${actual_arch}" != "${expected_arch}" ]; then \
+        echo "ERROR: stage architecture ${actual_arch} does not match TARGETARCH=${TARGETARCH:-}" >&2; \
+        exit 1; \
+    fi; \
     apt-get update; \
     apt-get -y upgrade; \
     apt-get install -y --no-install-recommends \
