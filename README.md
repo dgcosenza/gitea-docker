@@ -62,18 +62,11 @@ A hardened, drop-in **Gitea** container image on **Debian 13 (`trixie-slim`)** c
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 130.5 MB, arm64: 364.5 MB` |
 | Last verified build (UTC) | `2026-12-29` |
-| Published multi-arch digest | `dgcosenza/gitea@sha256:95f9dfd96e097f6ee8ea5086e927b9b947a9a32312590d86cac839bcfb5fa40e` |
-| GHCR mirror | `ghcr.io/dgcosenza/gitea@sha256:95f9dfd96e097f6ee8ea5086e927b9b947a9a32312590d86cac839bcfb5fa40e` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/gitea@sha256:95f9dfd96e097f6ee8ea5086e927b9b947a9a32312590d86cac839bcfb5fa40e` |
+| Published multi-arch digest | `dgcosenza/gitea@sha256:6bb42dab57db67563586c5a6587e532c35f1081491a7d94ac8cd9e7a1e7c87f3` |
+| GHCR mirror | `ghcr.io/dgcosenza/gitea@sha256:6bb42dab57db67563586c5a6587e532c35f1081491a7d94ac8cd9e7a1e7c87f3` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/gitea@sha256:6bb42dab57db67563586c5a6587e532c35f1081491a7d94ac8cd9e7a1e7c87f3` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (38 upstream-unfixed) |
-
-**Recent upstream changes:**
-- Gitea updated from 28.5.0 to 29.0.0.
-- *(admin)* Show and filter users by authentication source (#38900)
-- *(user)* Allow renaming security keys (webauthn/passkey) (#39413)
-- Global shortcut support (#39604)
-- *(repo)* Allow deleting protected branches (#39243)
 <!-- versions:end -->
 
 ---
