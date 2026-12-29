@@ -151,28 +151,53 @@ jobs:
           GITEA_VER="${GITEA_VER:-${GITEA_VERSION_DEFAULT}}"
           RELEASE_BODY="$(printf '%s' "$RELEASE_JSON" | jq -r '.body // empty')"
 
+          resolve_multiarch_digest() {
+            local repo="$1" tag="$2" body
+            body="$(curl --retry 4 --retry-delay 5 --connect-timeout 15 --max-time 120 -fsSL "https://hub.docker.com/v2/repositories/${repo}/tags/${tag}" 2>/dev/null || true)"
+            [ -n "$body" ] || return 1
+            printf '%s' "$body" | jq -er '
+              select((.digest // "") != "")
+              | select((.images // []) | any(.os == "linux" and .architecture == "amd64" and (.status // "active") == "active" and (.digest // "") != ""))
+              | select((.images // []) | any(.os == "linux" and .architecture == "arm64" and (.status // "active") == "active" and (.digest // "") != ""))
+              | .digest
+            ' 2>/dev/null
+          }
+
           GO_VER="${INPUT_GO}"
           GO_DIGEST=""
           if [ -z "$GO_VER" ]; then
             CANDIDATES="$(curl --retry 4 --retry-delay 5 --retry-all-errors --connect-timeout 15 --max-time 120 -fsSL 'https://go.dev/dl/?mode=json' | jq -r '.[] | select(.stable==true) | .version | ltrimstr("go")')"
             for cand in $CANDIDATES; do
-              DIG="$(curl --retry 4 --retry-delay 5 --retry-all-errors --connect-timeout 15 --max-time 120 -fsSL "https://hub.docker.com/v2/repositories/library/golang/tags/${cand}-trixie" 2>/dev/null | jq -r '.digest // empty' || true)"
-              if [ -n "$DIG" ]; then
+              if DIG="$(resolve_multiarch_digest "library/golang" "${cand}-trixie")"; then
                 GO_VER="$cand"
                 GO_DIGEST="$DIG"
                 break
               fi
+              echo "Skipping golang:${cand}-trixie (missing active linux/amd64 or linux/arm64 manifest)." >&2
             done
           else
-            GO_DIGEST="$(curl --retry 4 --retry-delay 5 --retry-all-errors --connect-timeout 15 --max-time 120 -fsSL "https://hub.docker.com/v2/repositories/library/golang/tags/${GO_VER}-trixie" | jq -r '.digest // empty')"
+            GO_DIGEST="$(resolve_multiarch_digest "library/golang" "${GO_VER}-trixie" || true)"
+            if [ -z "$GO_DIGEST" ]; then
+              echo "ERROR: golang:${GO_VER}-trixie is missing active linux/amd64 or linux/arm64 manifests." >&2
+              exit 1
+            fi
           fi
-          GO_VER="${GO_VER:-${GO_VERSION_DEFAULT}}"
-          GO_BASE="golang:${GO_VER}-trixie"
-          [ -n "$GO_DIGEST" ] && GO_BASE="${GO_BASE}@${GO_DIGEST}"
+          if [ -z "$GO_VER" ]; then
+            GO_VER="${GO_VERSION_DEFAULT}"
+            GO_DIGEST="$(resolve_multiarch_digest "library/golang" "${GO_VER}-trixie" || true)"
+          fi
+          if [ -z "$GO_DIGEST" ]; then
+            echo "ERROR: golang:${GO_VER}-trixie is missing active linux/amd64 or linux/arm64 manifests." >&2
+            exit 1
+          fi
+          GO_BASE="golang:${GO_VER}-trixie@${GO_DIGEST}"
 
-          BASE_DIGEST="$(curl --retry 4 --retry-delay 5 --retry-all-errors --connect-timeout 15 --max-time 120 -fsSL "https://hub.docker.com/v2/repositories/library/debian/tags/trixie-slim" | jq -r '.digest // empty')"
-          DEBIAN_BASE="debian:trixie-slim"
-          [ -n "$BASE_DIGEST" ] && DEBIAN_BASE="${DEBIAN_BASE}@${BASE_DIGEST}"
+          BASE_DIGEST="$(resolve_multiarch_digest "library/debian" "trixie-slim" || true)"
+          if [ -z "$BASE_DIGEST" ]; then
+            echo "ERROR: debian:trixie-slim is missing active linux/amd64 or linux/arm64 manifests." >&2
+            exit 1
+          fi
+          DEBIAN_BASE="debian:trixie-slim@${BASE_DIGEST}"
 
           BUILD_DATE="$(date -u +%Y%m%d)"
           BUILD_DATE_ISO="$(date -u +%Y-%m-%d)"
