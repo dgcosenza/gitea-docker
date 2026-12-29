@@ -7,6 +7,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [29.0.0] — 2026-12-29
+
+### Automated Daily Build
+- Verified components: Gitea `29.0.0`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - Gitea updated from 28.5.0 to 29.0.0.
+  - *(admin)* Show and filter users by authentication source (#38900)
+  - *(user)* Allow renaming security keys (webauthn/passkey) (#39413)
+  - Global shortcut support (#39604)
+  - *(repo)* Allow deleting protected branches (#39243)
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (38 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/gitea@sha256:95f9dfd96e097f6ee8ea5086e927b9b947a9a32312590d86cac839bcfb5fa40e` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [28.5.0] — 2026-12-28
 
 ### Automated Daily Build
