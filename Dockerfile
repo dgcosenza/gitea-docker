@@ -44,6 +44,7 @@ WORKDIR /src/gitea
 
 # Fetch official SHA-256-verified Gitea source archive (with prebuilt frontend assets),
 # patch vulnerable transitive Go modules, and compile static pure-Go Gitea binary
+# hadolint ignore=DL3062
 RUN --mount=type=cache,target=/go/pkg/mod \
     --mount=type=cache,target=/root/.cache/go-build \
     set -eux; \
@@ -63,7 +64,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
       mod="${spec%@*}"; min_ver="${spec#*@}"; \
       cur_ver="$(GOTOOLCHAIN=local go list -m -f '{{.Version}}' "${mod}" 2>/dev/null || true)"; \
       if [ -n "${cur_ver}" ] && [ "${cur_ver}" != "${min_ver}" ] && [ "$(printf '%s\n%s\n' "${cur_ver}" "${min_ver}" | sort -V | head -n1)" = "${cur_ver}" ]; then \
-        GOTOOLCHAIN=local go get "${spec}"; \
+        GOTOOLCHAIN=local go get "${mod}@${min_ver}"; \
       fi; \
     done; \
     TAGS="bindata timetzdata"; \
