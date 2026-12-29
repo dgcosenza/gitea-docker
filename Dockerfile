@@ -44,6 +44,7 @@ WORKDIR /src/gitea
 
 # Fetch official SHA-256-verified Gitea source archive (with prebuilt frontend assets),
 # patch vulnerable transitive Go modules, and compile static pure-Go Gitea binary
+# hadolint ignore=DL3062
 RUN --mount=type=cache,target=/go/pkg/mod \
     --mount=type=cache,target=/root/.cache/go-build \
     set -eux; \
@@ -55,11 +56,17 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     echo "${EXPECTED}  /tmp/gitea-src.tar.gz" | sha256sum -c -; \
     tar -xzf /tmp/gitea-src.tar.gz -C /src/gitea --strip-components=1; \
     rm -rf /tmp/gitea-src.tar.gz /tmp/gitea-src.tar.gz.sha256 /src/gitea/vendor; \
-    GOTOOLCHAIN=local go get \
+    for spec in \
       github.com/klauspost/compress@v1.20.5 \
       github.com/go-chi/chi/v5@v5.5.0 \
       golang.org/x/crypto@v0.60.0 \
-      golang.org/x/net@v0.64.0; \
+      golang.org/x/net@v0.64.0; do \
+      mod="${spec%@*}"; min_ver="${spec#*@}"; \
+      cur_ver="$(GOTOOLCHAIN=local go list -m -f '{{.Version}}' "${mod}" 2>/dev/null || true)"; \
+      if [ -n "${cur_ver}" ] && [ "${cur_ver}" != "${min_ver}" ] && [ "$(printf '%s\n%s\n' "${cur_ver}" "${min_ver}" | sort -V | head -n1)" = "${cur_ver}" ]; then \
+        GOTOOLCHAIN=local go get "${mod}@${min_ver}"; \
+      fi; \
+    done; \
     TAGS="bindata timetzdata"; \
     CGO_ENABLED=0 GOTOOLCHAIN=local go generate -tags "${TAGS}" ./...; \
     CGO_ENABLED=0 GOOS=linux GOARCH="${ARCH}" GOTOOLCHAIN=local \
