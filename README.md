@@ -61,10 +61,10 @@ A hardened, drop-in **Gitea** container image on **Debian 13 (`trixie-slim`)** c
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 130.5 MB, arm64: 364.5 MB` |
-| Last verified build (UTC) | `2026-12-29` |
-| Published multi-arch digest | `dgcosenza/gitea@sha256:6bb42dab57db67563586c5a6587e532c35f1081491a7d94ac8cd9e7a1e7c87f3` |
-| GHCR mirror | `ghcr.io/dgcosenza/gitea@sha256:6bb42dab57db67563586c5a6587e532c35f1081491a7d94ac8cd9e7a1e7c87f3` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/gitea@sha256:6bb42dab57db67563586c5a6587e532c35f1081491a7d94ac8cd9e7a1e7c87f3` |
+| Last verified build (UTC) | `2026-12-30` |
+| Published multi-arch digest | `dgcosenza/gitea@sha256:16b5addfa7c05898728b49b27242f60992ccd6dc0c41cdd764d8f6e7e833130c` |
+| GHCR mirror | `ghcr.io/dgcosenza/gitea@sha256:16b5addfa7c05898728b49b27242f60992ccd6dc0c41cdd764d8f6e7e833130c` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/gitea@sha256:16b5addfa7c05898728b49b27242f60992ccd6dc0c41cdd764d8f6e7e833130c` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (38 upstream-unfixed) |
 <!-- versions:end -->
