@@ -1,4 +1,4 @@
-# Gitea — Hardened Debian 13 (trixie-slim) Image
+# Gitea - Hardened Debian 13 (trixie-slim) Image
 
 [![Daily CI](https://github.com/dgcosenza/gitea-docker/actions/workflows/daily.yml/badge.svg)](https://github.com/dgcosenza/gitea-docker/actions/workflows/daily.yml)
 [![OpenSSF Scorecard Workflow](https://github.com/dgcosenza/gitea-docker/actions/workflows/scorecard.yml/badge.svg)](https://github.com/dgcosenza/gitea-docker/actions/workflows/scorecard.yml)
@@ -30,6 +30,8 @@
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/gitea-docker?logo=github)](https://github.com/dgcosenza/gitea-docker/issues)
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
 [![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
+
+> **What it is for (DevOps, Git & Tooling):** Lightweight self-hosted Git service with repositories, pull requests, issue tracking, package registries, OpenSSH Git access, and CI Actions.
 
 A hardened, drop-in **Gitea** container image on **Debian 13 (`trixie-slim`)** compiling the official SHA-256-verified Gitea source release with the latest stable Go toolchain and security-patched Go dependencies alongside **OpenSSH**, `git`, `sqlite3`, and `GITEA__*` environment configuration support, maintained by **Daniel G. Cosenza from FNX Labs**.
 
@@ -82,7 +84,7 @@ Identical signed multi-arch digests are published to **Docker Hub** (`dgcosenza/
 | `<version>` (e.g. `28.4.0`) | Moving | Latest verified Debian 13 security rebuild of that Gitea release. |
 | `latest` | Moving | Latest verified build tracking the newest official Gitea release. |
 
-**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays — see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
+**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays - see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
 
 **Production pinning:** Pin by registry digest:
 
@@ -271,7 +273,7 @@ docker buildx build \
 
 This repository follows a clear packaging-vs-upstream license split:
 
-- **Container packaging, scripts, CI workflows, and documentation (`packaging: MIT`):** Licensed under the [MIT License](https://github.com/dgcosenza/gitea-docker/blob/main/LICENSE) — copyright **Daniel G. Cosenza from FNX Labs**.
-- **Bundled upstream software — Gitea (`go-gitea/gitea`) (`upstream: MIT`):** Gitea is licensed under the [MIT License](https://github.com/go-gitea/gitea/blob/main/LICENSE) ([`go-gitea/gitea`](https://github.com/go-gitea/gitea)).
+- **Container packaging, scripts, CI workflows, and documentation (`packaging: MIT`):** Licensed under the [MIT License](https://github.com/dgcosenza/gitea-docker/blob/main/LICENSE) - copyright **Daniel G. Cosenza from FNX Labs**.
+- **Bundled upstream software - Gitea (`go-gitea/gitea`) (`upstream: MIT`):** Gitea is licensed under the [MIT License](https://github.com/go-gitea/gitea/blob/main/LICENSE) ([`go-gitea/gitea`](https://github.com/go-gitea/gitea)).
 
 Full third-party notices are maintained in [`THIRD-PARTY-NOTICES.md`](https://github.com/dgcosenza/gitea-docker/blob/main/THIRD-PARTY-NOTICES.md). Release history is maintained in [`CHANGELOG.md`](https://github.com/dgcosenza/gitea-docker/blob/main/CHANGELOG.md).
